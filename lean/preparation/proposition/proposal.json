@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $m$ and $k$, let $\\sigma_k(m)=\\sum_{d\\mid m}d^k$, where the sum runs over the positive divisors of $m$. The terms of OEIS A196226 are the positive even integers $m$ satisfying $\\sigma_1(m)\\bmod m=3+m/2$, where $\\bmod$ gives the least nonnegative remainder.",
+      "id": "divisor-sum-and-membership",
+      "lean_fragment": "def oeisA196226Membership (m : ℕ) : Prop :=\n  2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does at least one of the following universal assertions hold?\n\n1. Every term $m\\ge 14$ satisfies $\\sigma_2(m)\\equiv 5+m/2\\pmod m$.\n2. Every term $m\\ge 22$ satisfies $\\sigma_3(m)\\equiv 9+m/2\\pmod m$.\n3. Every term $m\\ge 38$ satisfies $\\sigma_4(m)\\equiv 17+m/2\\pmod m$.",
+      "id": "disjunction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 14 →\n      Nat.ModEq m (ArithmeticFunction.sigma 2 m) (5 + m / 2)) ∨\n  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 22 →\n      Nat.ModEq m (ArithmeticFunction.sigma 3 m) (9 + m / 2)) ∨\n  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 38 →\n      Nat.ModEq m (ArithmeticFunction.sigma 4 m) (17 + m / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. Every term $m\\ge 14$ satisfies $\\sigma_2(m)\\equiv 5+m/2\\pmod m$.",
+      "id": "fixed-bound-k2",
+      "lean_fragment": "  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 14 →\n      Nat.ModEq m (ArithmeticFunction.sigma 2 m) (5 + m / 2)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. Every term $m\\ge 22$ satisfies $\\sigma_3(m)\\equiv 9+m/2\\pmod m$.",
+      "id": "fixed-bound-k3",
+      "lean_fragment": "  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 22 →\n      Nat.ModEq m (ArithmeticFunction.sigma 3 m) (9 + m / 2)) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. Every term $m\\ge 38$ satisfies $\\sigma_4(m)\\equiv 17+m/2\\pmod m$.",
+      "id": "fixed-bound-k4",
+      "lean_fragment": "  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 38 →\n      Nat.ModEq m (ArithmeticFunction.sigma 4 m) (17 + m / 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ec9c74833a51cd1ce03de60fcdac035814e5d49e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target combines the three universal conjectures with a disjunction. The fixed Trureturing result refutes the disjunction by using 690 as a counterexample to each conjecture.",
+      "credit": "The OEIS entry credits John W. Layman on September 29, 2011. The later Lean refutation is credited to Trureturing at the fixed declaration LaymanDivisorPowerCongruenceRefutation.result.",
+      "motivation": "A196226 selects integers by the remainder of their divisor sum. Layman asked whether the sums of squares, cubes and fourth powers of their divisors satisfy three corresponding congruences above specified bounds.",
+      "statement": "For positive integers $m$ and $k$, let $\\sigma_k(m)=\\sum_{d\\mid m}d^k$, where the sum runs over the positive divisors of $m$. The terms of OEIS A196226 are the positive even integers $m$ satisfying $\\sigma_1(m)\\bmod m=3+m/2$, where $\\bmod$ gives the least nonnegative remainder.\n\nDoes at least one of the following universal assertions hold?\n\n1. Every term $m\\ge 14$ satisfies $\\sigma_2(m)\\equiv 5+m/2\\pmod m$.\n2. Every term $m\\ge 22$ satisfies $\\sigma_3(m)\\equiv 9+m/2\\pmod m$.\n3. Every term $m\\ge 38$ satisfies $\\sigma_4(m)\\equiv 17+m/2\\pmod m$.",
+      "title": "Layman's three divisor-power congruence conjectures for OEIS A196226"
+    },
+    "zh": {
+      "contribution": "Lean 目标把三条全称猜想写成析取。Trureturing 的固定声明用 690 同时作为三条猜想的反例，否证整个析取。",
+      "credit": "OEIS 条目的署名为 John W. Layman，日期为 2011 年 9 月 29 日。后续 Lean 否证归于 Trureturing，见固定声明 LaymanDivisorPowerCongruenceRefutation.result。",
+      "motivation": "A196226 用约数和的余数筛选数项。Layman 分别询问这些数项达到指定下界后，约数的平方和、立方和及四次幂和是否满足相应同余。",
+      "statement": "对正整数 $m$ 和 $k$，设 $\\sigma_k(m)=\\sum_{d\\mid m}d^k$，其中 $d$ 遍历 $m$ 的所有正约数。OEIS A196226 的数项是满足 $\\sigma_1(m)\\bmod m=3+m/2$ 的正偶数 $m$，其中 $\\bmod$ 表示最小非负余数。\n\n下列三个全称命题是否至少有一个成立？\n\n1. 每个满足 $m\\ge 14$ 的数项 $m$ 都满足 $\\sigma_2(m)\\equiv 5+m/2\\pmod m$。\n2. 每个满足 $m\\ge 22$ 的数项 $m$ 都满足 $\\sigma_3(m)\\equiv 9+m/2\\pmod m$。\n3. 每个满足 $m\\ge 38$ 的数项 $m$ 都满足 $\\sigma_4(m)\\equiv 17+m/2\\pmod m$。",
+      "title": "Layman 关于 OEIS A196226 的三条约数幂和同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-150826-6E36-oeis-a196226-divisor-power-congruences",
+  "review_scope": {
+    "boundary_cases": "The inequalities include 14, 22 and 38 in their respective clauses. Values below each threshold are excluded there, and all clauses exclude zero and odd moduli.",
+    "correspondence": {
+      "conclusion": "The conclusions compare the divisor-power sums for exponents 2, 3 and 4 modulo m with 5, 9 and 17 plus half of m, respectively. The target holds if at least one universal clause holds.",
+      "correspondence": "The order and grouping of the three universally quantified implications match the archival disjunction. The pinned theorem negates that positive target using the same membership predicate and congruences.",
+      "definitions": "ArithmeticFunction.sigma k m is the sum of the kth powers of the positive divisors. The membership predicate uses divisibility by two and an exact least-remainder equality for exponent one.",
+      "hypotheses": "Each universal clause assumes A196226 membership and has its own inclusive bound, respectively 14, 22 or 38. The membership test encodes the even domain and the congruences use the term as modulus.",
+      "reviewer": "site-review-ydR5v_MCAN-EdnczGwhiRmmYlc6qW2EgKkxC-ewzdwI",
+      "scope": "The target covers the three fixed bounds in COMMENTS paragraph two. The eventual exponent family in paragraph three and both sequence-tail comparisons in paragraph one are distinct questions.",
+      "source_statement": "OEIS A196226 revision 21 defines membership in the entry name and states the three fixed-bound universal conjectures in the second COMMENTS paragraph. The first two are numbered and the third is unnumbered."
+    },
+    "dependencies": "The target uses Mathlib divisor-power sums, natural remainder and division, and Nat.ModEq. The separately pinned Trureturing theorem supplies the refutation for the proposed Solution.lean.",
+    "domains": "Lean quantifies over natural numbers. Each lower bound forces a positive modulus, and divisibility by two makes natural division by two agree with the exact half in the entry. Sigma is specialized to positive exponents.",
+    "nonvacuity": "The OEIS DATA list includes 14, 22 and 38. The fixed upstream theorem establishes membership for 690, which also meets every bound.",
+    "preparer": "site-publication-ec9c74833a51cd1ce03de60fcdac035814e5d49e",
+    "reviewer": "site-review-ydR5v_MCAN-EdnczGwhiRmmYlc6qW2EgKkxC-ewzdwI",
+    "source_sha256": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8",
+    "target_digest": "62b1d5638013e3ecb11890dfe1133405d392ed8d208a59c36124fd333d6715fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "John W. Layman"
+    ],
+    "locator": "Entry name and COMMENTS, second paragraph beginning “Conjectures.” Clauses (1), (2), and the unnumbered third clause specify the exponents 2, 3, and 4 and the inclusive lower bounds 14, 22, and 38.",
+    "path": "README.md",
+    "prior_credit": "John W. Layman stated the three conjectures in the OEIS entry. TrureTuring’s D5.S0.Certificates.LaymanDivisorPowerCongruenceRefutation.result gives a simultaneous refutation using $m=690$.",
+    "revision": "ec9c74833a51cd1ce03de60fcdac035814e5d49e",
+    "sha256": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8"
+  },
+  "source_digest": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8",
+  "sources": {
+    "README.md": {
+      "sha256": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef oeisA196226Membership (m : ℕ) : Prop :=\n  2 ∣ m ∧ ArithmeticFunction.sigma 1 m % m = 3 + m / 2\n\ndef wishpool_target_prop : Prop :=\n  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 14 →\n      Nat.ModEq m (ArithmeticFunction.sigma 2 m) (5 + m / 2)) ∨\n  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 22 →\n      Nat.ModEq m (ArithmeticFunction.sigma 3 m) (9 + m / 2)) ∨\n  (∀ m : ℕ, oeisA196226Membership m ∧ m ≥ 38 →\n      Nat.ModEq m (ArithmeticFunction.sigma 4 m) (17 + m / 2))\n",
+    "state": "preparing",
+    "target_digest": "62b1d5638013e3ecb11890dfe1133405d392ed8d208a59c36124fd333d6715fb"
+  },
+  "target_id": "proposition"
+}
