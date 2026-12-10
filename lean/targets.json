@@ -24,6 +24,30 @@
           "value": "这三条猜想分别询问定义 A196226 数项的约数和余数条件，是否能推出二次、三次或四次约数幂和的对应余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequalities include 14, 22 and 38 in their respective clauses. Values below each threshold are excluded there, and all clauses exclude zero and odd moduli.",
+        "correspondence": {
+          "conclusion": "The conclusions compare the divisor-power sums for exponents 2, 3 and 4 modulo m with 5, 9 and 17 plus half of m, respectively. The target holds if at least one universal clause holds.",
+          "correspondence": "The order and grouping of the three universally quantified implications match the archival disjunction. The pinned theorem negates that positive target using the same membership predicate and congruences.",
+          "definitions": "ArithmeticFunction.sigma k m is the sum of the kth powers of the positive divisors. The membership predicate uses divisibility by two and an exact least-remainder equality for exponent one.",
+          "hypotheses": "Each universal clause assumes A196226 membership and has its own inclusive bound, respectively 14, 22 or 38. The membership test encodes the even domain and the congruences use the term as modulus.",
+          "reviewer": "site-review-ydR5v_MCAN-EdnczGwhiRmmYlc6qW2EgKkxC-ewzdwI",
+          "scope": "The target covers the three fixed bounds in COMMENTS paragraph two. The eventual exponent family in paragraph three and both sequence-tail comparisons in paragraph one are distinct questions.",
+          "source_statement": "OEIS A196226 revision 21 defines membership in the entry name and states the three fixed-bound universal conjectures in the second COMMENTS paragraph. The first two are numbered and the third is unnumbered."
+        },
+        "dependencies": "The target uses Mathlib divisor-power sums, natural remainder and division, and Nat.ModEq. The separately pinned Trureturing theorem supplies the refutation for the proposed Solution.lean.",
+        "domains": "Lean quantifies over natural numbers. Each lower bound forces a positive modulus, and divisibility by two makes natural division by two agree with the exact half in the entry. Sigma is specialized to positive exponents.",
+        "evidence": {
+          "audit_sha256": "fcfc008bceaeab867e8a4ebb8c1a584b2973b45e34264a68bae44c61c621aa6a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4bae4d652cd42dce26592605b53d90a8931ad112daa708a617536f7dc4b640f4"
+        },
+        "nonvacuity": "The OEIS DATA list includes 14, 22 and 38. The fixed upstream theorem establishes membership for 690, which also meets every bound.",
+        "preparer": "site-publication-ec9c74833a51cd1ce03de60fcdac035814e5d49e",
+        "reviewer": "site-review-ydR5v_MCAN-EdnczGwhiRmmYlc6qW2EgKkxC-ewzdwI",
+        "source_sha256": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8",
+        "target_digest": "62b1d5638013e3ecb11890dfe1133405d392ed8d208a59c36124fd333d6715fb"
+      },
       "source": {
         "authors": [
           "John W. Layman"
@@ -34,7 +58,7 @@
         "revision": "ec9c74833a51cd1ce03de60fcdac035814e5d49e",
         "sha256": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "62b1d5638013e3ecb11890dfe1133405d392ed8d208a59c36124fd333d6715fb"
     }
   }
