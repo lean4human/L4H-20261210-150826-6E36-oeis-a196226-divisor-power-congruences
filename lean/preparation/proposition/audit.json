@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each target clause admits only m at or above its positive lower bound. The divisibility guard excludes odd values and makes the natural quotient agree with the exact half.",
+      "clause": "divisor-sum-and-membership",
+      "conclusion": "The membership predicate requires the exact remainder to equal three plus half of m. Its equality corresponds to the entry name and supplies the common antecedent to all three clauses.",
+      "definitions": "The sum ranges over positive divisors. ArithmeticFunction.sigma encodes that sum, and exponent one gives the ordinary divisor sum linked through A054024 in the entry name.",
+      "dependencies": "Mathlib supplies ArithmeticFunction.sigma, natural divisibility, natural remainder and natural division in the common definition.",
+      "hypotheses": "For positive m the least remainder is computed modulo m. Equality with three plus the exact half forces even m, which the Lean predicate checks explicitly.",
+      "nonvacuity": "The fixed result explicitly establishes membership of 690 before applying any one of the three universal implications.",
+      "quantifiers": "The manuscript defines the divisor-power sum for positive integers m and k. Each use in the frozen target specializes k to one of the four positive exponents.",
+      "scope_and_credit": "The defining remainder condition is credited to John W. Layman in OEIS A196226. The entry name links the ordinary divisor-sum remainder to A054024.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exactly one true branch would suffice for the disjunction. The lower bounds separately control the endpoint of each branch.",
+      "clause": "disjunction",
+      "conclusion": "The positive goal is the disjunction of the three universal implications. Its negation entails that each universal assertion fails.",
+      "definitions": "All three branches share the same A196226 membership predicate, with one divisor-power sum and one target residue for each exponent.",
+      "dependencies": "The outer connective is Lean Or. The branch propositions use the frozen membership definition and Mathlib Nat.ModEq.",
+      "hypotheses": "A branch applies exactly to A196226 terms meeting its inclusive bound. The respective thresholds are 14, 22 and 38.",
+      "nonvacuity": "The fixed Lean refutation uses the same member 690 in every branch, with each lower-bound comparison supplied at the corresponding use.",
+      "quantifiers": "Each disjunct binds m independently and universally. The outer disjunction asks whether one entire universal assertion holds.",
+      "scope_and_credit": "The three component conjectures come from the second COMMENTS paragraph. The disjunction is the Trureturing archival packaging adopted by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint 14 is included. The DATA column lists 14. Positivity is automatic from the bound and evenness from membership.",
+      "clause": "fixed-bound-k2",
+      "conclusion": "The divisor-square sum is asserted congruent to five plus half of m modulo m, matching the first OEIS clause.",
+      "definitions": "The exponent-two function sums the squares of the positive divisors of m. Nat.ModEq compares its value and the indicated residue modulo m.",
+      "dependencies": "The branch uses the common membership predicate, Mathlib divisor-square sums, and natural modular congruence.",
+      "hypotheses": "The first OEIS clause requires an A196226 term at least 14. The Lean antecedent conjoins membership with m at least 14.",
+      "nonvacuity": "The fixed theorem applies the square-sum branch to the member 690, so this universal implication has an admissible counterexample input.",
+      "quantifiers": "The first branch quantifies over all natural m. Its implication tests membership and the inclusive bound for that same m.",
+      "scope_and_credit": "This is numbered clause (1) in the second COMMENTS paragraph credited to Layman. The pinned Trureturing theorem refutes this branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint 22 is included and appears in DATA. The hypotheses require an even positive modulus throughout the branch.",
+      "clause": "fixed-bound-k3",
+      "conclusion": "The divisor-cube sum is asserted congruent to nine plus half of m modulo m, matching the second OEIS clause.",
+      "definitions": "The exponent-three function sums the cubes of the positive divisors of m. Nat.ModEq compares its value and the indicated residue modulo m.",
+      "dependencies": "The branch uses the common membership predicate, Mathlib divisor-cube sums, and natural modular congruence.",
+      "hypotheses": "The second OEIS clause requires A196226 membership and an inclusive lower bound of 22, both present in the Lean antecedent.",
+      "nonvacuity": "The fixed theorem applies this branch to 690 with the same membership witness and the bound of 22.",
+      "quantifiers": "The second branch quantifies over all natural m and applies the cube-sum claim to each m passing its own antecedent.",
+      "scope_and_credit": "This is numbered clause (2) in the second COMMENTS paragraph credited to Layman. The pinned Trureturing theorem refutes this branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint 38 is included and appears in DATA. Membership and the bound restrict the modulus to an even positive value.",
+      "clause": "fixed-bound-k4",
+      "conclusion": "The divisor fourth-power sum is asserted congruent to seventeen plus half of m modulo m, matching the third OEIS clause.",
+      "definitions": "The exponent-four function sums fourth powers of the positive divisors of m. Nat.ModEq compares its value and the indicated residue modulo m.",
+      "dependencies": "The branch uses the common membership predicate, Mathlib divisor fourth-power sums, and natural modular congruence.",
+      "hypotheses": "The third OEIS clause requires an A196226 term at least 38. The same conjunction of membership and bound appears in Lean.",
+      "nonvacuity": "The fixed theorem uses 690 for the last branch with its verified membership and the lower bound of 38.",
+      "quantifiers": "The third branch quantifies universally over natural m and binds m independently of the first two implications.",
+      "scope_and_credit": "This is the unnumbered third clause of the second COMMENTS paragraph credited to Layman. The pinned Trureturing theorem refutes this branch.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4bae4d652cd42dce26592605b53d90a8931ad112daa708a617536f7dc4b640f4",
+  "repository": "lean4human/L4H-20261210-150826-6E36-oeis-a196226-divisor-power-congruences",
+  "reviewer_operation": "site-review-ydR5v_MCAN-EdnczGwhiRmmYlc6qW2EgKkxC-ewzdwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry name and COMMENTS paragraph two of OEIS A196226 revision 21 account for the membership equality, the positive divisor-power sum, and all three fixed-bound implications in the frozen manuscript. The archived claim joins precisely these universal statements with a disjunction. COMMENTS paragraphs one and three supply distinct sequence-tail comparisons and an eventual family. The later counterexample covers each fixed-bound assertion and therefore the whole disjunction.",
+  "source_digest": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8",
+  "target_id": "proposition"
+}
