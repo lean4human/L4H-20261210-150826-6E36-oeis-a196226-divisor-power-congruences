@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-150826-6E36-oeis-a196226-divisor-power-congruences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $m$ and $k$, let $\\sigma_k(m)=\\sum_{d\\mid m}d^k$, where the sum runs over the positive divisors of $m$. The terms of OEIS A196226 are the positive even integers $m$ satisfying $\\sigma_1(m)\\bmod m=3+m/2$, where $\\bmod$ gives the least nonnegative remainder.\n\nDoes at least one of the following universal assertions hold?\n\n1. Every term $m\\ge 14$ satisfies $\\sigma_2(m)\\equiv 5+m/2\\pmod m$.\n2. Every term $m\\ge 22$ satisfies $\\sigma_3(m)\\equiv 9+m/2\\pmod m$.\n3. Every term $m\\ge 38$ satisfies $\\sigma_4(m)\\equiv 17+m/2\\pmod m$.",
+          "title": "Layman's three divisor-power congruence conjectures for OEIS A196226",
+          "value": "The conjectures ask whether the remainder that defines membership in A196226 forces analogous remainders for the second, third, or fourth divisor-power sum."
+        },
+        "zh": {
+          "statement": "对正整数 $m$ 和 $k$，设 $\\sigma_k(m)=\\sum_{d\\mid m}d^k$，其中 $d$ 遍历 $m$ 的所有正约数。OEIS A196226 的数项是满足 $\\sigma_1(m)\\bmod m=3+m/2$ 的正偶数 $m$，其中 $\\bmod$ 表示最小非负余数。\n\n下列三个全称命题是否至少有一个成立？\n\n1. 每个满足 $m\\ge 14$ 的数项 $m$ 都满足 $\\sigma_2(m)\\equiv 5+m/2\\pmod m$。\n2. 每个满足 $m\\ge 22$ 的数项 $m$ 都满足 $\\sigma_3(m)\\equiv 9+m/2\\pmod m$。\n3. 每个满足 $m\\ge 38$ 的数项 $m$ 都满足 $\\sigma_4(m)\\equiv 17+m/2\\pmod m$。",
+          "title": "Layman 关于 OEIS A196226 的三条约数幂和同余猜想",
+          "value": "这三条猜想分别询问定义 A196226 数项的约数和余数条件，是否能推出二次、三次或四次约数幂和的对应余数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "John W. Layman"
+        ],
+        "locator": "Entry name and COMMENTS, second paragraph beginning “Conjectures.” Clauses (1), (2), and the unnumbered third clause specify the exponents 2, 3, and 4 and the inclusive lower bounds 14, 22, and 38.",
+        "path": "README.md",
+        "prior_credit": "John W. Layman stated the three conjectures in the OEIS entry. TrureTuring’s D5.S0.Certificates.LaymanDivisorPowerCongruenceRefutation.result gives a simultaneous refutation using $m=690$.",
+        "revision": "ec9c74833a51cd1ce03de60fcdac035814e5d49e",
+        "sha256": "50907637c2c854d94e86744c0712f519d8e17d10f02f7c0ca8fb69bf240a9de8"
+      },
+      "state": "preparing",
+      "target_digest": "62b1d5638013e3ecb11890dfe1133405d392ed8d208a59c36124fd333d6715fb"
+    }
+  }
 }
